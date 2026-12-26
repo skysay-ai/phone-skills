@@ -15,8 +15,4 @@ Read eligible agent languages, phone coverage and caller rules for the destinati
 
 ## Execute and measure
 
-Save a draft only when requested. Follow the shared launch checks against the saved configuration. Treat enrollment in any non-draft campaign (including paused), releasing a wave, resuming, or making a test call as potential paid outreach, never as draft edits. Verify current state, enrollment rules and approval for that precise audience and effect first. Use a separate unlaunched draft and list for proposed changes, never modify a live audience to preview them.
-
-Where supported, use `list_campaign_waves` and `preview_campaign_wave` to show the proposed action and count. Recheck before `apply_campaign_wave`; stop for new approval on drift. Bind the exact confirmed preview action, size and token to one unique request ID. Reconcile an uncertain response with the existing campaign, wave and contact records. Do not queue another batch on uncertainty.
-
-For reporting, page through `get_campaign_results` for the relevant run and `list_campaign_contacts` for audience status. Use `list_campaign_contact_attempts` with campaign contact IDs for retry and callback history. Report distinct contacts, attempts, confirmed outcomes and unresolved reviews separately. State missing evidence or truncated pages. A review request alone cannot launch, resolve or reschedule work.
+Follow the shared workflow for launch, audience changes, waves and recovery. Confirm whether the goal is an answered call or a business outcome. Report progress against the agreed target, distinguishing contact-level results from retry volume. A review request alone cannot launch, resolve or reschedule work.

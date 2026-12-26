@@ -44,7 +44,7 @@ npx skills add skysay-ai/phone-skills --skill '*'
 
 Select all 18 skills so shared instructions and specialty links are available. Their folders must remain siblings. A specialty stops if a required shared file is missing. For manual installation, copy every directory from `skills/` into your client's skill directory, preserving that layout. Start a new conversation if your client discovers skills only at startup.
 
-The ChatGPT package bundles this same tree. When using that package, use its existing connection and skip manual server setup. An update here does not update the directory until a new package has been reviewed and published.
+The ChatGPT package uses the same skills and replaces the shared transaction reference with [account limits](distributions/openai/transactions.md). It can compare numbers and check activation, but its skills do not order numbers or fund wallets. Use its existing connection and skip manual server setup. An update here does not update the directory until a new package has been reviewed and published.
 
 **Grok Bot:** share this repository URL with your Grok Bot and ask it to install the phone skills. Then connect Skysay as below.
 
