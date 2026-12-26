@@ -47,6 +47,8 @@ Replace every placeholder from the approved task. Identity, callback numbers, da
 
 ## Submit once
 
+The generic submission path below applies only to a standalone outbound call. When a specialty uses a connected CRM or a campaign to initiate the call, use only its prescribed action and recovery path, never a second dialer.
+
 The following is a request template. Substitute IDs from the connected workspace and the approved destination and task. Client wrappers may require their own connection selector in addition to the server arguments.
 
 ```json
@@ -101,6 +103,8 @@ Calendar events, confirmation SMS, follow-up calls and saved templates are addit
 An authorized retry after a settled call with an uncertain business outcome must reconcile any possible commitment before repeating it. Missing confirmation, a dropped call after speaking or a voicemail requesting action can still have created a reservation, order or other commitment. The follow-up brief must ask whether that action already happened and proceed only after its state is established. An uncertain creation response must first be reconciled under Submit once; a second enquiry call is not a workaround for an unresolved submission.
 
 ## Opt-outs
+
+During read-only reviews, report any withdrawal and whether it is persisted. Block the affected outreach in your plan; do not write, pause or otherwise change records. The following actions apply only when handling an authorized live workflow, within its scope.
 
 If a recipient declines future contact, end the conversation appropriately and stop further outreach to them in the requested scope. This restriction does not authorize a new unrelated task. Use an exposed `add_do_not_call` mechanism for a workspace-wide withdrawal and verify the saved result; do not silently expand a program-only withdrawal to every workspace campaign.
 

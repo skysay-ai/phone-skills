@@ -25,6 +25,8 @@ For each material issue, give a call ID, a timestamp/turn reference when availab
 
 ## Return useful results
 
+When available, compare `get_call_post_call_extraction` with the original turns. Keep unconfigured or missing fields distinct from negative responses. For aggregate questions, group comparable periods and result definitions, count each call once, and separate requested callbacks, fulfilled promises and unresolved cases. Use [customer follow-ups](../skysay-customer-follow-ups/SKILL.md) only when asked to prepare an action list. A review does not authorize outreach.
+
 Summarize the reviewed count, confirmed outcomes, uncertain outcomes and recurring issues with their actual denominators. Distinguish a repeated observed pattern from an untested hypothesis about the cause. For timing claims, name the telemetry interval, sample and missing data; provider estimates are not measured call latency.
 
 Propose the next action and its owner/destination where known. Saving CRM tasks, sending messages, changing prompts or making a follow-up call requires the corresponding authorized workflow and real integration. A table in chat is a report, not a durable external write.

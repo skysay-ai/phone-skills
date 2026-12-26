@@ -9,6 +9,8 @@ Load [workspace operations](../skysay-phone/references/workspace-operations.md),
 
 ## Inspect before configuring
 
+On first use, ask what the user wants to accomplish. Offer a readiness check, a [receptionist draft](../skysay-setup-receptionist/SKILL.md), [number search](../skysay-get-phone-number/SKILL.md) or an existing agent test. Start with read-only checks relevant to the choice. If no account is connected, guide the user through the client's sign-in. Installation alone authorizes no changes, purchases or calls.
+
 Resolve the intended workspace, project, inbound/outbound use, task, supported languages and expected integrations. Inspect `account_overview`, `get_capabilities`, the selected number's rules, `get_agent` and `get_agent_voice_stack`. Find a compatible existing resource before creating another.
 
 Produce a readiness result with separate states for authentication/scopes, funds, number activation/channels, caller-ID permission, agent configuration/publication and required integrations. Name the actual blocker and the smallest next action. A readiness request does not authorize a top-up, number purchase or change to customer routing.

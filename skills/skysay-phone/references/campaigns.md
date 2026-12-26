@@ -22,9 +22,17 @@ Read the saved draft with `get_campaign` and verify the audience, agent, schedul
 
 Use `pause_campaign`, `resume_campaign` and `cancel_campaign` only for the selected campaign and requested action. Inspect resulting state: cancellation or pausing may not end an already connected call. Use the shared call workflow's documented live hangup path if stopping an active call is authorized.
 
+## Audience changes and waves
+
+Save a draft only when requested. Follow the shared launch checks against the saved configuration. Treat enrollment in any non-draft campaign (including paused), releasing a wave, resuming, or making a test call as potential paid outreach, never as draft edits. Verify current state, enrollment rules and approval for that precise audience and effect first. Use a separate unlaunched draft and list for proposed changes, never modify a live audience to preview them.
+
+Where supported, use `list_campaign_waves` and `preview_campaign_wave` to show the proposed action and count. Recheck before `apply_campaign_wave`; stop for new approval on drift. Bind the exact confirmed preview action, size and token to one unique request ID. Reconcile an uncertain response with the existing campaign, wave and contact records. Do not queue another batch on uncertainty.
+
 ## Observe and report
 
-Use campaign and call read tools to report progress, individual outcomes and evidence gaps. Follow pagination and state exactly which population was reviewed. Job completion, answered calls, confirmed appointments and completed surveys are separate counts.
+Identify the requested runs and waves first. Both `get_campaign_results` (last call per contact) and `list_campaign_contacts` (audience status) cover only the latest run. Page through them and use `list_campaign_contact_attempts` with campaign contact IDs for retry and callback history. Check `list_campaign_waves` for manual wave history. For earlier or cumulative results, reconcile verified run and call records without double counting. If history is missing or truncated, label the partial scope, leave the total unknown and never use it to release another wave.
+
+Report distinct contacts, attempts, confirmed outcomes and unresolved reviews separately. Job completion, answered calls, confirmed appointments and completed surveys are separate counts. A review request alone cannot launch, resolve or reschedule work.
 
 Follow the [shared opt-out rules](phone-tasks.md#opt-outs) for the selected campaign. Stop affected future attempts and verify the persisted restriction or report the enforcement blocker before further outreach.
 
