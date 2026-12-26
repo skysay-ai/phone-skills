@@ -1,0 +1,4 @@
+interface:
+  display_name: "Outbound campaigns"
+  short_description: "Plan a bounded audience and review campaign results"
+  default_prompt: "Use $skysay-outbound-campaigns to prepare an outbound campaign without launching it."

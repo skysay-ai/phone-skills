@@ -2,7 +2,7 @@
 
 Practical phone tasks and voice-agent operations, powered by [Skysay](https://skysay.ai).
 
-This repository contains 13 Agent Skills: instructions that compatible assistants can load when a task needs them. They work with Agent Skills clients such as Grok Bot, Claude Code, Cursor, Codex, OpenClaw and Hermes Agent. They use Skysay's hosted tools for calls, messages, configuration and results. The shared workflow handles authorization, duplicate prevention and evidence; each specialty adds its own task brief and success checks.
+This repository contains 18 Agent Skills: instructions that compatible assistants can load when a task needs them. They use Skysay's hosted tools for calls, messages, configuration and results. The shared workflow handles authorization, duplicate prevention and evidence; each specialty adds its own task brief and success checks. Available markets, integrations and permitted actions come from the connected workspace, not a preset provider or country.
 
 ## Skills
 
@@ -11,6 +11,7 @@ This repository contains 13 Agent Skills: instructions that compatible assistant
 | Skill | What it does |
 | --- | --- |
 | [skysay-phone](skills/skysay-phone/SKILL.md) | Shared calling workflow, custom errands, numbers, SMS and results |
+| [skysay-get-phone-number](skills/skysay-get-phone-number/SKILL.md) | Compare eligible numbers, explain costs and verify order status |
 | [skysay-book-restaurant](skills/skysay-book-restaurant/SKILL.md) | Reserve a table within approved dates and alternatives |
 | [skysay-confirm-business-hours](skills/skysay-confirm-business-hours/SKILL.md) | Check branch hours, holidays and service cutoffs |
 | [skysay-manage-appointment](skills/skysay-manage-appointment/SKILL.md) | Book, change or cancel an identified appointment |
@@ -28,6 +29,10 @@ This repository contains 13 Agent Skills: instructions that compatible assistant
 | [skysay-call-review](skills/skysay-call-review/SKILL.md) | Review selected calls for outcomes, evidence gaps and next actions |
 | [skysay-feedback-survey](skills/skysay-feedback-survey/SKILL.md) | Run an approved questionnaire and report actual responses |
 | [skysay-setup-receptionist](skills/skysay-setup-receptionist/SKILL.md) | Configure answering behavior, number routing and handoff rules |
+| [skysay-omnichannel-support](skills/skysay-omnichannel-support/SKILL.md) | Check connected inboxes, web chat and handoffs |
+| [skysay-outbound-campaigns](skills/skysay-outbound-campaigns/SKILL.md) | Prepare an audience, check batches and review campaign outcomes |
+| [skysay-crm-calling](skills/skysay-crm-calling/SKILL.md) | Call a selected CRM contact or log a completed call without redialing |
+| [skysay-customer-follow-ups](skills/skysay-customer-follow-ups/SKILL.md) | Identify open commitments and prepare a callback list |
 
 ## Install and connect
 
@@ -37,7 +42,9 @@ Use a compatible skills installer:
 npx skills add skysay-ai/phone-skills --skill '*'
 ```
 
-Select all 13 skills so shared instructions and specialty links are available. Their folders must remain siblings. A specialty stops if a required shared file is missing. For manual installation, copy every directory from `skills/` into your client's skill directory, preserving that layout. Start a new conversation if your client discovers skills only at startup.
+Select all 18 skills so shared instructions and specialty links are available. Their folders must remain siblings. A specialty stops if a required shared file is missing. For manual installation, copy every directory from `skills/` into your client's skill directory, preserving that layout. Start a new conversation if your client discovers skills only at startup.
+
+The ChatGPT package bundles this same tree. When using that package, use its existing connection and skip manual server setup. An update here does not update the directory until a new package has been reviewed and published.
 
 **Grok Bot:** share this repository URL with your Grok Bot and ask it to install the phone skills. Then connect Skysay as below.
 
@@ -77,5 +84,15 @@ python3 -m unittest discover -s tests
 ```
 
 Python and PyYAML are needed only for contributor validation. The skills call the hosted service through their client.
+
+### Build the ChatGPT update
+
+From a reviewed checkout, supply the original private November 4 submission archive, not a directory export with potentially different metadata. The builder checks its digest, keeps the icon and review material private, supplies the public OAuth discovery settings, and bundles only the declared skills and references. Keep both archives outside this repository.
+
+```sh
+python3 -m scripts.build_openai /private/path/skysay-openai-0.1.10-nov4.zip /private/path/skysay-openai-0.1.11.zip
+```
+
+Check the generated inventory, try representative prompts against a test workspace, and upload the new ZIP to the existing plugin. Verify the saved connection and skill checks before submitting. Packaging does not authorize or execute any phone activity.
 
 The [research and rationale](docs/research.md) explain the sources and scope of the skills. Original task instructions were inspired by [PhoneZero](https://github.com/function1st/PhoneZero); the workflows here use Skysay. [MIT license](LICENSE) applies to this repository; the hosted service has its own [terms](https://skysay.ai/terms).

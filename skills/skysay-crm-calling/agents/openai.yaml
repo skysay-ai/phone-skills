@@ -1,0 +1,4 @@
+interface:
+  display_name: "CRM calling"
+  short_description: "Call a verified CRM contact and track call logging"
+  default_prompt: "Use $skysay-crm-calling to find the right CRM contact and preview the call plan."

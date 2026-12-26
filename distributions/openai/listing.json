@@ -1,0 +1,24 @@
+{
+  "shortDescription": "Phone numbers and AI agents",
+  "longDescription": "Get phone numbers in 100+ countries and create AI agents that make and answer calls on your behalf, directly from ChatGPT.\n\nBuild AI receptionists, customer support agents and sales assistants. Give them a voice, personality and knowledge of your business. Connect them to your calendars, CRM and business tools to book appointments, answer questions and follow up with customers.\n\nManage calls, send SMS and run outbound campaigns. Let your AI agents handle conversations across WhatsApp, Telegram and website chat. Review recordings, transcripts, summaries and results.\n\nBuild your agents with Skysay or connect your own.",
+  "defaultPrompt": [
+    "Find phone numbers for my business. Ask where I need coverage, then compare prices and requirements.",
+    "Use my website to draft an AI receptionist. Show me the proposed greeting and sample answers before saving.",
+    "Which customers asked for a callback yesterday? Flag missing details and prepare a list without calling anyone."
+  ],
+  "capabilities": [
+    "Compare phone number options, costs and requirements",
+    "Check number activation and routing",
+    "Build a receptionist from a business website",
+    "Configure voice agents and knowledge bases",
+    "Test agents with sample questions and simulations",
+    "Make calls and review results",
+    "Manage appointments and reminders",
+    "Review transcripts, recordings, summaries and translations",
+    "Send SMS and review connected conversations",
+    "Configure website chat and human handoffs",
+    "Prepare campaigns and review contact attempts",
+    "Call contacts and log outcomes with supported CRM connections",
+    "Identify customer follow-ups and check pending callbacks"
+  ]
+}

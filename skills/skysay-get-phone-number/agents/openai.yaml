@@ -1,0 +1,4 @@
+interface:
+  display_name: "Get a phone number"
+  short_description: "Compare numbers, prices and activation requirements"
+  default_prompt: "Use $skysay-get-phone-number to compare phone number options and fees before ordering anything."

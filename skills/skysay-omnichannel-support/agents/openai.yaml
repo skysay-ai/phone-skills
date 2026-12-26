@@ -1,0 +1,4 @@
+interface:
+  display_name: "Omnichannel support"
+  short_description: "Configure support across connected messaging channels"
+  default_prompt: "Use $skysay-omnichannel-support to review my support channels and suggest a handoff plan."

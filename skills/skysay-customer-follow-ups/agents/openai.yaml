@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer follow-ups"
+  short_description: "Identify open customer commitments and plan callbacks"
+  default_prompt: "Use $skysay-customer-follow-ups to prepare a callback list from recent conversations without contacting anyone."
