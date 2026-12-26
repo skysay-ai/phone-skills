@@ -4,7 +4,7 @@ Use this reference for agent setup, simulations, campaign configuration and rece
 
 ## Selection
 
-Never solicit or process credentials, payment details, government identifiers or protected health information. Stop before accessing restricted records. Keep any necessary verification in the service's secure flow. For outreach, use only permitted service interactions or explicitly consented contacts, never cold lists, unsolicited telemarketing or attempts to bypass contact restrictions.
+Never solicit or process credentials, payment details, government identifiers or protected health information. Stop before accessing records containing those details. Keep verification in the service's secure flow. Continue independent steps that need only ordinary business details, such as a public opening time. For outreach, use only permitted service interactions or explicitly consented contacts, never cold lists, unsolicited telemarketing or attempts to bypass contact restrictions.
 
 Discover live tools and read their schemas, then verify actual workspace, project, account and resource eligibility for each action. Never default to a country, provider, integration, language or first result. Use the user's explicit choice if eligible; ask when alternatives materially differ. Missing access, missing data and no matching records are different results. Do not invent a tool name from a vendor, change accounts on refusal or assume an installed tool has a connected account.
 

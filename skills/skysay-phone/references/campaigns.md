@@ -30,9 +30,9 @@ Where supported, use `list_campaign_waves` and `preview_campaign_wave` to show t
 
 ## Observe and report
 
-For reporting, page through `get_campaign_results` for the latest run only; identify its scope before drawing conclusions. Use `list_campaign_contacts` for audience status. Use `list_campaign_contact_attempts` with campaign contact IDs for retry and callback history. Report distinct contacts, attempts, confirmed outcomes and unresolved reviews separately. State missing evidence or truncated pages. A review request alone cannot launch, resolve or reschedule work.
+Identify the requested runs and waves first. Both `get_campaign_results` (last call per contact) and `list_campaign_contacts` (audience status) cover only the latest run. Page through them and use `list_campaign_contact_attempts` with campaign contact IDs for retry and callback history. Check `list_campaign_waves` for manual wave history. For earlier or cumulative results, reconcile verified run and call records without double counting. If history is missing or truncated, label the partial scope, leave the total unknown and never use it to release another wave.
 
-Use campaign and call read tools to report progress, individual outcomes and evidence gaps. Follow pagination and state exactly which population was reviewed. Job completion, answered calls, confirmed appointments and completed surveys are separate counts.
+Report distinct contacts, attempts, confirmed outcomes and unresolved reviews separately. Job completion, answered calls, confirmed appointments and completed surveys are separate counts. A review request alone cannot launch, resolve or reschedule work.
 
 Follow the [shared opt-out rules](phone-tasks.md#opt-outs) for the selected campaign. Stop affected future attempts and verify the persisted restriction or report the enforcement blocker before further outreach.
 

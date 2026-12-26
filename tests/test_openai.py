@@ -23,7 +23,8 @@ class ReleaseTests(unittest.TestCase):
             shutil.copytree(package.ROOT / name, self.root / name)
         self.base = self.directory / "original.zip"
         self.output = self.directory / "new.zip"
-        server = {"url": "https://api.skysay.ai/mcp/openai", "type": "streamable-http"}
+        server = {"url": "https://api.skysay.ai/mcp/openai", "type": "streamable-http",
+                  "extensions": {"test.sibling": {"keep": True}, "com.openai": {"keep": True}}}
         self.review = {"test_cases": {"positive": [], "negative": []}}
         original = {"name": "skysay", "version": "0.1.10", "extensions": {
             "com.openai": {"interface": {"developerName": "Skysay"},
@@ -68,6 +69,8 @@ class ReleaseTests(unittest.TestCase):
             server = servers["skysay"]
             self.assertEqual(server["url"], "https://api.skysay.ai/mcp/openai")
             self.assertNotIn("headers", server)
+            self.assertEqual(server["extensions"]["test.sibling"], {"keep": True})
+            self.assertTrue(server["extensions"]["com.openai"]["keep"])
             auth = server["extensions"]["com.openai"]["auth"]
             self.assertEqual(auth["type"], "oauth")
             self.assertEqual(auth["client"], {"mode": "cimd"})

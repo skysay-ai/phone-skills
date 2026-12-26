@@ -64,11 +64,12 @@ def package_files(root, baseline):
         "connected channels and CRM actions depend on workspace access and setup."
     )
     server = mcp["mcpServers"]["skysay"]
-    server["extensions"] = {"com.openai": {"auth": {
+    settings = server.setdefault("extensions", {}).setdefault("com.openai", {})
+    settings["auth"] = {
         "type": "oauth", "client": {"mode": "cimd"},
         "authorizationUrl": "https://api.skysay.ai/oauth/authorize",
         "tokenUrl": "https://api.skysay.ai/oauth/token",
-    }}}
+    }
 
     files = {"plugin.json": encode(manifest), "mcp.json": encode(mcp), "assets/icon.svg": icon}
     for key, path in skill_files(root):
