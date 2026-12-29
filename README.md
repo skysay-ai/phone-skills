@@ -4,6 +4,12 @@ Practical phone tasks and voice-agent operations, powered by [Skysay](https://sk
 
 This repository contains 18 Agent Skills: instructions that compatible assistants can load when a task needs them. They use Skysay's hosted tools for calls, messages, configuration and results. The shared workflow handles authorization, duplicate prevention and evidence; each specialty adds its own task brief and success checks. Available markets, integrations and permitted actions come from the connected workspace, not a preset provider or country.
 
+## Phone approvals for Claude Code and Codex
+
+Step away from your keyboard. When your CLI asks for permission, Skysay can call your phone. Hear what it wants to do, say **yes** or **no**, then hang up. A yes applies to that request alone.
+
+[Set up the local permission hook](docs/phone-permissions.md) from this checkout. It can approve sensitive actions. Anyone who answers the phone can give permission. The hook stays inactive until you start the listener.
+
 ## Skills
 
 ### Everyday phone tasks
