@@ -1,5 +1,11 @@
 # Calling workflow
 
+## Ask the owner for a decision
+
+When the user asks to be called about a choice, agree on the trigger, destination, permitted topic, expense and number of attempts before they step away. Use the ordinary call workflow below. Confirm that this client can place a call without waiting for a separate local confirmation. If the host requires a click, explain that before promising an unattended callback.
+
+Ask one short question in the user's chosen language. Offer the agreed alternatives without reading private files, commands or secrets aloud. Check the caller's actual response in the completed transcript. Apply a clear answer only to the agreed choice. If the person did not answer, the response is ambiguous, or the requested decision changed, leave the work pending. A voice reply to a task question never overrides a host permission check.
+
 ## Phone approvals
 
 When the owner wants a phone call on a Claude Code or Codex permission prompt, use the optional local hook. The full Phone Skills checkout contains `docs/phone-permissions.md` and `hooks/phone_permission.py`. A skills-only installation needs those files separately. Use the verified workspace and number selection below to prepare the setup. Keep the key on the owner's machine.

@@ -16,6 +16,7 @@ import socket
 import stat
 import sys
 import time
+from urllib.parse import urlencode
 
 CLIENTS = {"claude": "Claude Code", "codex": "Codex"}
 STATE = Path.home() / ".phone-skills"
@@ -73,6 +74,29 @@ class Skysay:
             return json.loads(response.read(2_000_000))
         finally:
             conn.close()
+
+
+def resources(api):
+    """Print only the selection fields. Never select or change a resource here."""
+    for kind in ("agents", "numbers"):
+        path = kind
+        seen = set()
+        while True:
+            page = api(path)
+            for row in page[kind]:
+                item = {k: row[k] for k in ("organization_id", "project_id", "status")}
+                if kind == "agents":
+                    item.update(agent_id=row["id"], name=row["name"], language=row["language"])
+                else:
+                    item.update(from_phone_number_id=row["id"], last_four=(row.get("e164") or "")[-4:])
+                print(json.dumps(item))
+            pagination = page["pagination"]
+            if not pagination["has_more"]:
+                break
+            cursor = pagination["next_cursor"]
+            require(cursor and cursor not in seen, "Incomplete listing. Check the workspace before continuing.")
+            seen.add(cursor)
+            path = kind + "?" + urlencode({"cursor": cursor})
 
 
 def preflight(api, config):
@@ -311,17 +335,22 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
+    key_default = STATE / "key"
+    listing = sub.add_parser("resources", help="List agent and caller IDs without placing a call")
+    listing.add_argument("--key-file", type=Path, default=key_default)
     for mode in ("settings", "hook", "listen"):
         command = sub.add_parser(mode)
         command.add_argument("client", choices=CLIENTS)
-    command.add_argument("--config", type=Path, required=True)
-    command.add_argument("--key-file", type=Path, required=True)
+    command.add_argument("--config", type=Path, default=STATE / "phone.json")
+    command.add_argument("--key-file", type=Path, default=key_default)
     command.add_argument("--cwd", type=lambda path: Path(path).resolve(strict=True), default=Path.cwd())
     command.add_argument("--session", help="Restrict to a particular CLI session ID")
     command.add_argument("--once", action="store_true", help="Stop after the first matching request")
     command.add_argument("--check", action="store_true", help="Verify configuration without starting")
     args = parser.parse_args()
-    if args.mode == "settings":
+    if args.mode == "resources":
+        resources(Skysay(args.key_file))
+    elif args.mode == "settings":
         print(json.dumps(settings(args.client), indent=2))
     elif args.mode == "listen":
         listen(args)
@@ -336,6 +365,9 @@ if __name__ == "__main__":
         main()
     except SetupError as exc:
         print(str(exc), file=sys.stderr)
+        sys.exit(1)
+    except FileNotFoundError:
+        print("Missing setup file. Check your key file and, for listen, phone.json.", file=sys.stderr)
         sys.exit(1)
     except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError, AttributeError, KeyboardInterrupt) as exc:
         # Never echo call data, a phone number, credentials or arbitrary hook input.

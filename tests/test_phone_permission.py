@@ -1,3 +1,4 @@
+import io
 import json
 import socket
 import tempfile
@@ -11,6 +12,43 @@ from hooks import phone_permission as p
 
 
 class PermissionTest(unittest.TestCase):
+    def test_resources_lists_ids_across_pages_without_private_call_data(self):
+        row = dict(organization_id="org", project_id="project", status="active",
+                   system_prompt="private", webhook_url="private")
+        done = dict(has_more=False)
+        api = Mock(side_effect=[
+            dict(agents=[dict(row, id="first", name="One", language="en")],
+                 pagination=dict(has_more=True, next_cursor="a&b")),
+            dict(agents=[dict(row, id="second", name="Two", language="fr")], pagination=done),
+            dict(numbers=[dict(row, id="line", e164="+12345678900")], pagination=done)])
+        with patch("sys.stdout", new_callable=io.StringIO) as output:
+            p.resources(api)
+        self.assertEqual([c.args for c in api.call_args_list],
+                         [("agents",), ("agents?cursor=a%26b",), ("numbers",)])
+        text = output.getvalue()
+        self.assertNotIn("private", text)
+        self.assertNotIn("+12345678900", text)
+        first, second, line = map(json.loads, text.splitlines())
+        self.assertEqual([first["agent_id"], second["agent_id"]], ["first", "second"])
+        self.assertEqual((line["from_phone_number_id"], line["last_four"]), ("line", "8900"))
+
+    def test_resources_stops_on_repeated_cursor(self):
+        api = Mock(return_value=dict(agents=[], pagination=dict(has_more=True, next_cursor="same")))
+        with self.assertRaises(p.SetupError):
+            p.resources(api)
+        self.assertEqual(api.call_count, 2)
+
+    def test_readme_listener_defaults(self):
+        for client in p.CLIENTS:
+            argv = ["phone_permission.py", "listen", client, "--check"]
+            with patch.object(p.sys, "argv", argv), patch.object(p, "listen") as listen:
+                p.main()
+            args = listen.call_args.args[0]
+            self.assertEqual(args.config, p.STATE / "phone.json")
+            self.assertEqual(args.key_file, p.STATE / "key")
+            self.assertEqual(args.cwd, Path.cwd())
+            self.assertTrue(args.check)
+
     def setUp(self):
         self.config = dict(organization_id="org_test", project_id="project_example",
                            agent_id="agent_test", from_phone_number_id="number_test",

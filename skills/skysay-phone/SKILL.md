@@ -1,11 +1,11 @@
 ---
 name: skysay-phone
-description: Complete a user-authorized phone task through Skysay, such as an enquiry, appointment or reservation, and report the verified outcome. Also use for connecting Skysay, choosing a caller number, sending SMS, checking existing calls and setting up Claude Code or Codex phone approvals.
+description: Complete a user-authorized phone task through Skysay, including calling the user for a decision, making an enquiry or booking an appointment. Also use for connecting Skysay, choosing a caller number, sending SMS, checking existing calls and setting up Claude Code or Codex phone approvals.
 ---
 
 # Skysay phone
 
-For calls when a coding client needs permission, read [phone approvals](references/phone-tasks.md#phone-approvals). These requests start in the local CLI.
+For “call me when you're stuck”, distinguish a [question for the owner](references/phone-tasks.md#ask-the-owner-for-a-decision) from a [pending CLI permission](references/phone-tasks.md#phone-approvals). A question can use the connected phone tools. A permission prompt requires a local integration.
 
 Use the client's connected Skysay server and its exposed schemas. Do not switch endpoints or accounts to obtain missing tools. Keep the selected workspace and project consistent. Check structured results and error flags. Follow the [shared selection rules](references/workspace-operations.md#selection) before choosing a market, connection or capability. If shared instructions are unavailable, stop before acting.
 

@@ -12,7 +12,16 @@ Use a dedicated, published hosted agent with a working voice, no connected tools
 
 > You are Skysay calling about one decision in a coding session. Ask the supplied question. A greeting like “hello” or “yes, hello” is never the decision. After a greeting ask the full question again and wait. If they say yes or no to the question, say only “Thanks. Goodbye.” and end the call. Never claim the outcome. If asked whether you are AI, answer truthfully. If confused, silent or voicemail, end the call. Do not leave messages or perform any other task.
 
-Create a private directory with `mkdir -m 700 -p ~/.phone-skills`. Put the raw workspace key in `~/.phone-skills/key` and your actual IDs and E.164 phone number in `~/.phone-skills/phone.json`. Use a private editor. Never paste credentials into the project, chat or hook JSON.
+Create a private directory with `mkdir -m 700 -p ~/.phone-skills`. Set `umask 077` before creating files. Put the raw [workspace key](https://skysay.ai/api-keys) in `~/.phone-skills/key` using a private editor. Follow the [README](../README.md#phone-approvals) for the required scopes. Never paste credentials into the project, chat or hook JSON.
+
+From the checkout, list your agent and number IDs. This command only reads resources. Check that the agent and number belong to the same project. Confirm the caller ID in your workspace if several numbers share the same final digits.
+
+```sh
+chmod 600 ~/.phone-skills/key
+python3 -I hooks/phone_permission.py resources
+```
+
+Put the matching IDs and your own destination in `~/.phone-skills/phone.json`.
 
 ```json
 {
